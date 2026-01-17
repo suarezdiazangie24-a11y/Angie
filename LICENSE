@@ -1,121 +1,235 @@
-Creative Commons Legal Code
+<!DOCTYPE html>
 
-CC0 1.0 Universal
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Item Shop &amp; Rewards | Arena Battle Royale</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00dbc9",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2322",
+                        "rarity-common": "#94a3b8",
+                        "rarity-rare": "#3b82f6",
+                        "rarity-epic": "#a855f7",
+                        "rarity-legendary": "#f59e0b",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .rarity-glow-legendary { box-shadow: 0 0 15px rgba(245, 158, 11, 0.3); }
+        .rarity-glow-epic { box-shadow: 0 0 15px rgba(168, 85, 247, 0.3); }
+        .cyber-grid { background-image: radial-gradient(#204b47 0.5px, transparent 0.5px); background-size: 24px 24px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white min-h-screen selection:bg-primary selection:text-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col dark group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Navigation Bar -->
+<div class="px-4 lg:px-20 xl:px-40 flex justify-center py-5 border-b border-solid border-[#204b47] bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap px-4 py-1">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-tighter uppercase">Arena</h2>
+</div>
+<div class="flex flex-1 justify-center gap-10">
+<a class="text-white/60 hover:text-primary text-sm font-bold leading-normal transition-colors uppercase tracking-widest" href="#">Shop</a>
+<a class="text-white/60 hover:text-primary text-sm font-bold leading-normal transition-colors uppercase tracking-widest" href="#">Battle Pass</a>
+<a class="text-white/60 hover:text-primary text-sm font-bold leading-normal transition-colors uppercase tracking-widest" href="#">Locker</a>
+<a class="text-white/60 hover:text-primary text-sm font-bold leading-normal transition-colors uppercase tracking-widest" href="#">Rewards</a>
+</div>
+<div class="flex gap-3 items-center">
+<div class="flex items-center bg-[#173633] rounded-lg px-3 py-1.5 border border-[#204b47]">
+<span class="text-primary font-bold text-sm">2,450</span>
+<span class="material-symbols-outlined text-primary text-sm ml-1">toll</span>
+</div>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-primary text-background-dark hover:scale-105 transition-transform">
+<span class="material-symbols-outlined font-bold">add</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 bg-[#204b47] text-white hover:bg-[#2a615c]">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" data-alt="User profile avatar futuristic helmet" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA-lXyyMcVGbyv83dWJDvUUs2tKdBe1VbiiBhUc-HdWjxYoATi7OCLlw3Ew7OfCuJ42K6IH61YGlk1CHjiO3JKQ_ufeqPmwI9qUsmUtOuaaIdEo_TLdUYm6OqpffvtUheKy0QmDqrQ4C7aEhcOC9ImHZpLKzvOanWqBMtDTMuSviAW_Em7xSS-41w8sG-aHOG4ZgZAO3loaaPYdf5QtWIKVZXIfZH5D9M7O8lumv-uaXdXJU8xAHnigU2XH4i6i_uvMVqfqL-LFgTJJ");'></div>
+</div>
+</header>
+</div>
+</div>
+<!-- Main Content Area -->
+<main class="px-4 lg:px-20 xl:px-40 flex flex-1 justify-center py-8 cyber-grid">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+<!-- Featured Section -->
+<div class="relative group mb-10">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-transparent opacity-20 blur group-hover:opacity-30 transition duration-1000"></div>
+<div class="relative flex flex-col md:flex-row items-stretch rounded-xl bg-[#173633]/80 border border-primary/30 overflow-hidden backdrop-blur-sm">
+<div class="flex-1 p-8 md:p-12 flex flex-col justify-center gap-6 z-10">
+<div class="space-y-1">
+<span class="inline-block px-3 py-1 rounded-full bg-rarity-legendary/20 text-rarity-legendary text-xs font-bold uppercase tracking-widest border border-rarity-legendary/30">Legendary Bundle</span>
+<h1 class="text-white text-5xl font-bold leading-none tracking-tighter uppercase italic">Cyber Vanguard</h1>
+<p class="text-[#8dcec9] text-lg max-w-md">Limited Edition tactical overhaul for the front-line infiltrator. Includes exclusive visual FX and unique emote.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex min-w-[180px] cursor-pointer items-center justify-center rounded-lg h-14 px-6 bg-primary text-background-dark text-base font-black uppercase tracking-wider hover:bg-white transition-colors">
+                                        Purchase — 2,800
+                                    </button>
+<button class="flex items-center justify-center rounded-lg h-14 px-6 bg-[#204b47] text-white text-base font-bold uppercase tracking-wider border border-[#2a615c] hover:bg-[#2a615c]">
+                                        View in 3D
+                                    </button>
+</div>
+</div>
+<div class="flex-1 min-h-[400px] bg-center bg-no-repeat bg-cover relative" data-alt="Futuristic cyborg soldier standing in neon rain" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD7NmbIqe6MG6g59ByC_zmURsi4Jczy8QnXd_LGY-tx5zWvVjf0g0Ozr5Tn68lA0o3IHGeIMidgGhClj7O3Kn0Nd5cc-kpmB8pl7xPGLPH5SvIDCZNMZQrZLcC0e-_ORxmYTbJmpb7xKUQAItoWczxWFIH5H3nLfdvk2qEcWL3eWLjxPgPSc0kH7wm4E0vFp4qCuJAxpyqD3BOLJ_0EsWQsWg_Izi06uFZ8CoxpXMivRZbF4DVu-jbXBoz9XNH1KK0uA0-0wcXtB4-m");'>
+<div class="absolute inset-0 bg-gradient-to-r from-[#173633] via-transparent to-transparent"></div>
+<div class="absolute bottom-4 right-4 flex gap-2">
+<div class="h-1.5 w-12 bg-primary rounded-full"></div>
+<div class="h-1.5 w-4 bg-white/20 rounded-full"></div>
+<div class="h-1.5 w-4 bg-white/20 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Grid Header & Timer -->
+<div class="flex flex-col md:flex-row md:items-end justify-between px-4 pb-6 pt-2">
+<div>
+<h2 class="text-primary text-sm font-black uppercase tracking-[0.3em] mb-1">Current Rotation</h2>
+<h3 class="text-white text-3xl font-bold leading-tight tracking-tight uppercase">Daily Hardware Deals</h3>
+</div>
+<div class="flex items-center gap-3 bg-[#173633] p-3 rounded-lg border border-[#204b47] mt-4 md:mt-0">
+<span class="material-symbols-outlined text-[#8dcec9] text-sm">schedule</span>
+<span class="text-[#8dcec9] text-xs font-bold uppercase tracking-widest">Shop Reset in:</span>
+<div class="flex gap-2 text-white font-mono font-bold text-lg">
+<span>14</span><span class="text-primary/50">:</span>
+<span>22</span><span class="text-primary/50">:</span>
+<span>45</span>
+</div>
+</div>
+</div>
+<!-- Item Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4">
+<!-- Card 1: Epic Outfit -->
+<div class="group flex flex-col bg-[#173633]/60 rounded-xl border border-[#204b47] overflow-hidden hover:border-rarity-epic/50 transition-all rarity-glow-epic">
+<div class="relative aspect-[4/5] bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Neon masked character with purple aesthetic" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDYPzdrl-dP-oQe4xAQjBODSAIRm5aJIv0tMZj1Ri8Xe3WPKMV0SGcaXg6x9_5q9VUewCxfnC2PKSSyeWOjxK5TAHpyystxP8YLU1IDtzdaIc1ByP5RNZuDtXajN-5-iQ4iHlKrdGaELLrqzDRJiICZt9e5OsMrzuLyhaUG0pmDp56a6woUbV3N6RtVRHpwubNE7B-Sp8_jrFwS9Oj-N5iBzy0wZ8CRAJX0aHMVs2r9u4JeGMEVxhLB8Oa_H6adulEGVRGx6NYjwOHG");'>
+<div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-rarity-epic text-[10px] font-black uppercase tracking-widest">Epic</div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#173633] via-transparent to-transparent opacity-60"></div>
+</div>
+<div class="p-5 space-y-3">
+<div class="flex justify-between items-start">
+<h4 class="text-white font-bold text-lg leading-tight uppercase">Neon Reaper</h4>
+<div class="flex items-center gap-1 text-primary">
+<span class="text-sm font-bold">1,500</span>
+<span class="material-symbols-outlined text-xs">toll</span>
+</div>
+</div>
+<button class="w-full py-2 bg-[#204b47] hover:bg-rarity-epic text-white text-xs font-bold uppercase tracking-widest rounded transition-colors flex items-center justify-center gap-2">
+                                    Inspect <span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Rare Weapon Wrap -->
+<div class="group flex flex-col bg-[#173633]/60 rounded-xl border border-[#204b47] overflow-hidden hover:border-rarity-rare/50 transition-all">
+<div class="relative aspect-[4/5] bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Cyberpunk rifle with holographic blue wrap" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAKd9dRLrGRr0GRcjUieP2yUV_L-u0aK5QiZjVgrVL3ZI346VZkdhFqPqfhKcPhVODiifXw50jqrlTN83HoBId66bqLf81n3Lyp_i5wRB-4oXt3eqZ32e8lh08qDYhywkNxhMlPPJ81Ey6DGkbUiQ_KeVFr7g3QXviY9wqsVtFtfaOOkdfRrJoeQ4jUt2KTLxK1tUE-SK4zcLYApiYjjjcmWlfPVHJcFVIsPmAhmAA4oXQENx4Zz-S2Lr7DGtxLXXMYHtV6Yay9eTAZ");'>
+<div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-rarity-rare text-[10px] font-black uppercase tracking-widest">Rare</div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#173633] via-transparent to-transparent opacity-60"></div>
+</div>
+<div class="p-5 space-y-3">
+<div class="flex justify-between items-start">
+<h4 class="text-white font-bold text-lg leading-tight uppercase">Void Wrap</h4>
+<div class="flex items-center gap-1 text-primary">
+<span class="text-sm font-bold">800</span>
+<span class="material-symbols-outlined text-xs">toll</span>
+</div>
+</div>
+<button class="w-full py-2 bg-[#204b47] hover:bg-rarity-rare text-white text-xs font-bold uppercase tracking-widest rounded transition-colors">
+                                    Quick Buy
+                                </button>
+</div>
+</div>
+<!-- Card 3: Common Emote -->
+<div class="group flex flex-col bg-[#173633]/60 rounded-xl border border-[#204b47] overflow-hidden hover:border-white/20 transition-all">
+<div class="relative aspect-[4/5] bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Character performing digital glitch dance" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDxiy87LCDPqesQX1FDQzyOUpFQgYKs88apr21e_-EzOvIhmQC83CQ3lv7cSoTh-OmFAqA8sVUkXXg-HvP8bnb4F2IXMXNmMH1RRtVDAkX5pbiPZU9o9eXVXlLTWuL7AKcPDA7dbl0HX_QvCE_k89HI1GeLYgjxTRlpYEZrM0EZchTCLGEL5Q8wW0G4TPtBJcpd47tqs8ICO1BnMchWKXOm6XScEj9po9efCZhKupdLK_VKF5fv7Sr28C-c_tEPaCCT0Kn5cPx3N6IK");'>
+<div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-rarity-common text-[10px] font-black uppercase tracking-widest text-background-dark">Common</div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#173633] via-transparent to-transparent opacity-60"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-4xl text-white">play_circle</span>
+</div>
+</div>
+<div class="p-5 space-y-3">
+<div class="flex justify-between items-start">
+<h4 class="text-white font-bold text-lg leading-tight uppercase">Glitch Emote</h4>
+<div class="flex items-center gap-1 text-primary">
+<span class="text-sm font-bold">300</span>
+<span class="material-symbols-outlined text-xs">toll</span>
+</div>
+</div>
+<button class="w-full py-2 bg-[#204b47] hover:bg-white hover:text-background-dark text-white text-xs font-bold uppercase tracking-widest rounded transition-colors">
+                                    Preview
+                                </button>
+</div>
+</div>
+<!-- Card 4: Legendary Skin -->
+<div class="group flex flex-col bg-[#173633]/60 rounded-xl border border-[#204b47] overflow-hidden hover:border-rarity-legendary/50 transition-all rarity-glow-legendary">
+<div class="relative aspect-[4/5] bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Gold and chrome armor suit character" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDEpUzSLr9VhZVv6SFLXQY6vC2LZ5z1DVOHSg35C99MrXVbC0JCssg4QFyCJnyXqAazQ4OLpBXSP36-TuNUBpYz-OTsQI2S5nweYk-XY1SPd-owKdk-WI5-QSEHaZeiwgalagDAJpD7IoV5ehUurTKXG8F-e3TGdAlPoL06d9LfIWJUYwzQQFRbJWD1ppBrLgcnSnXE_DqH9Xig4JextPzLXL3710mmfqhVjweY3DP_5oGGXNLa74hHMX18lu4Nd-xX73qtN5VF7rwJ");'>
+<div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-rarity-legendary text-[10px] font-black uppercase tracking-widest text-background-dark">Legendary</div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#173633] via-transparent to-transparent opacity-60"></div>
+</div>
+<div class="p-5 space-y-3">
+<div class="flex justify-between items-start">
+<h4 class="text-white font-bold text-lg leading-tight uppercase">Storm Chaser</h4>
+<div class="flex items-center gap-1 text-primary">
+<span class="text-sm font-bold">2,000</span>
+<span class="material-symbols-outlined text-xs">toll</span>
+</div>
+</div>
+<button class="w-full py-2 bg-[#204b47] hover:bg-rarity-legendary hover:text-background-dark text-white text-xs font-bold uppercase tracking-widest rounded transition-colors">
+                                    Buy Now
+                                </button>
+</div>
+</div>
+</div>
+<!-- Additional Section: Creator Support -->
+<div class="mt-12 px-4">
+<div class="flex flex-col md:flex-row items-center gap-6 p-6 rounded-xl bg-[#204b47]/30 border border-[#204b47] border-dashed">
+<div class="flex-1">
+<h4 class="text-white font-bold uppercase text-lg">Support a Creator</h4>
+<p class="text-[#8dcec9] text-sm">Enter a code to support your favorite community content creators with every purchase.</p>
+</div>
+<div class="flex gap-2 w-full md:w-auto">
+<input class="bg-background-dark border border-[#204b47] rounded-lg px-4 py-2 text-primary focus:ring-1 focus:ring-primary focus:border-primary outline-none text-sm font-bold uppercase tracking-widest" placeholder="CREATOR CODE" type="text"/>
+<button class="bg-primary text-background-dark px-6 py-2 rounded-lg font-bold text-sm uppercase hover:bg-white transition-colors">Apply</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (Fixed Mobile-like feeling) -->
+<footer class="px-4 lg:px-20 xl:px-40 py-6 border-t border-[#204b47] bg-[#0f2322]">
+<div class="layout-content-container flex flex-col md:flex-row justify-between items-center max-w-[1200px] mx-auto gap-4 opacity-60">
+<p class="text-white text-xs font-medium">© 2024 ARENA BATTLE ROYALE. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-6">
+<a class="text-white text-xs hover:text-primary uppercase tracking-widest transition-colors" href="#">Terms of Service</a>
+<a class="text-white text-xs hover:text-primary uppercase tracking-widest transition-colors" href="#">Privacy Policy</a>
+<a class="text-white text-xs hover:text-primary uppercase tracking-widest transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>
 
-    CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
-    LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN
-    ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS
-    INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES
-    REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS
-    PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM
-    THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED
-    HEREUNDER.
-
-Statement of Purpose
-
-The laws of most jurisdictions throughout the world automatically confer
-exclusive Copyright and Related Rights (defined below) upon the creator
-and subsequent owner(s) (each and all, an "owner") of an original work of
-authorship and/or a database (each, a "Work").
-
-Certain owners wish to permanently relinquish those rights to a Work for
-the purpose of contributing to a commons of creative, cultural and
-scientific works ("Commons") that the public can reliably and without fear
-of later claims of infringement build upon, modify, incorporate in other
-works, reuse and redistribute as freely as possible in any form whatsoever
-and for any purposes, including without limitation commercial purposes.
-These owners may contribute to the Commons to promote the ideal of a free
-culture and the further production of creative, cultural and scientific
-works, or to gain reputation or greater distribution for their Work in
-part through the use and efforts of others.
-
-For these and/or other purposes and motivations, and without any
-expectation of additional consideration or compensation, the person
-associating CC0 with a Work (the "Affirmer"), to the extent that he or she
-is an owner of Copyright and Related Rights in the Work, voluntarily
-elects to apply CC0 to the Work and publicly distribute the Work under its
-terms, with knowledge of his or her Copyright and Related Rights in the
-Work and the meaning and intended legal effect of CC0 on those rights.
-
-1. Copyright and Related Rights. A Work made available under CC0 may be
-protected by copyright and related or neighboring rights ("Copyright and
-Related Rights"). Copyright and Related Rights include, but are not
-limited to, the following:
-
-  i. the right to reproduce, adapt, distribute, perform, display,
-     communicate, and translate a Work;
- ii. moral rights retained by the original author(s) and/or performer(s);
-iii. publicity and privacy rights pertaining to a person's image or
-     likeness depicted in a Work;
- iv. rights protecting against unfair competition in regards to a Work,
-     subject to the limitations in paragraph 4(a), below;
-  v. rights protecting the extraction, dissemination, use and reuse of data
-     in a Work;
- vi. database rights (such as those arising under Directive 96/9/EC of the
-     European Parliament and of the Council of 11 March 1996 on the legal
-     protection of databases, and under any national implementation
-     thereof, including any amended or successor version of such
-     directive); and
-vii. other similar, equivalent or corresponding rights throughout the
-     world based on applicable law or treaty, and any national
-     implementations thereof.
-
-2. Waiver. To the greatest extent permitted by, but not in contravention
-of, applicable law, Affirmer hereby overtly, fully, permanently,
-irrevocably and unconditionally waives, abandons, and surrenders all of
-Affirmer's Copyright and Related Rights and associated claims and causes
-of action, whether now known or unknown (including existing as well as
-future claims and causes of action), in the Work (i) in all territories
-worldwide, (ii) for the maximum duration provided by applicable law or
-treaty (including future time extensions), (iii) in any current or future
-medium and for any number of copies, and (iv) for any purpose whatsoever,
-including without limitation commercial, advertising or promotional
-purposes (the "Waiver"). Affirmer makes the Waiver for the benefit of each
-member of the public at large and to the detriment of Affirmer's heirs and
-successors, fully intending that such Waiver shall not be subject to
-revocation, rescission, cancellation, termination, or any other legal or
-equitable action to disrupt the quiet enjoyment of the Work by the public
-as contemplated by Affirmer's express Statement of Purpose.
-
-3. Public License Fallback. Should any part of the Waiver for any reason
-be judged legally invalid or ineffective under applicable law, then the
-Waiver shall be preserved to the maximum extent permitted taking into
-account Affirmer's express Statement of Purpose. In addition, to the
-extent the Waiver is so judged Affirmer hereby grants to each affected
-person a royalty-free, non transferable, non sublicensable, non exclusive,
-irrevocable and unconditional license to exercise Affirmer's Copyright and
-Related Rights in the Work (i) in all territories worldwide, (ii) for the
-maximum duration provided by applicable law or treaty (including future
-time extensions), (iii) in any current or future medium and for any number
-of copies, and (iv) for any purpose whatsoever, including without
-limitation commercial, advertising or promotional purposes (the
-"License"). The License shall be deemed effective as of the date CC0 was
-applied by Affirmer to the Work. Should any part of the License for any
-reason be judged legally invalid or ineffective under applicable law, such
-partial invalidity or ineffectiveness shall not invalidate the remainder
-of the License, and in such case Affirmer hereby affirms that he or she
-will not (i) exercise any of his or her remaining Copyright and Related
-Rights in the Work or (ii) assert any associated claims and causes of
-action with respect to the Work, in either case contrary to Affirmer's
-express Statement of Purpose.
-
-4. Limitations and Disclaimers.
-
- a. No trademark or patent rights held by Affirmer are waived, abandoned,
-    surrendered, licensed or otherwise affected by this document.
- b. Affirmer offers the Work as-is and makes no representations or
-    warranties of any kind concerning the Work, express, implied,
-    statutory or otherwise, including without limitation warranties of
-    title, merchantability, fitness for a particular purpose, non
-    infringement, or the absence of latent or other defects, accuracy, or
-    the present or absence of errors, whether or not discoverable, all to
-    the greatest extent permissible under applicable law.
- c. Affirmer disclaims responsibility for clearing rights of other persons
-    that may apply to the Work or any use thereof, including without
-    limitation any person's Copyright and Related Rights in the Work.
-    Further, Affirmer disclaims responsibility for obtaining any necessary
-    consents, permissions or other rights required for any use of the
-    Work.
- d. Affirmer understands and acknowledges that Creative Commons is not a
-    party to this document and has no duty or obligation with respect to
-    this CC0 or use of the Work.
